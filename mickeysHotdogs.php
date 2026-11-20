@@ -3,7 +3,9 @@
 
             <!-- Logo -->
             <div class="text-center mt-4">
-                <img src="images/hotdog.webp" alt="Mickey's Hotdogs Logo" class="img-fluid" style="max-height: 200px;">
+                <a href = "index.php">
+                    <img src="images/hotdog.webp" alt="Mickey's Hotdogs Logo" class="img-fluid" style="max-height: 200px;">
+                </a>
             </div>
 
             <!-- Heading -->

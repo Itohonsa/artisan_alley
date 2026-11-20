@@ -3,8 +3,10 @@
 
             <!-- Logo -->
             <div class="text-center mt-4">
-                <img src="images/wartime_artifacts.jpg" alt="Sam's Salute Logo" class="img-fluid" style="max-height: 200px;">
-            </div>
+                <a href = "index.php">
+                    <img src="images/wartime_artifacts.jpg" alt="Sam's Salute Logo" class="img-fluid" style="max-height: 200px;">
+                </a>
+                </div>
 
             <!-- Heading -->
             <div class="text-center mt-4">

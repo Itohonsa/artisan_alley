@@ -2,7 +2,9 @@
 <div class="container">
     <!-- Logo -->
     <div class="text-center mt-4">
-        <img src="images/sweets.webp" alt="Broski's Bakes Logo" class="img-fluid" style="max-height: 200px;">
+        <a href = "index.php">
+            <img src="images/sweets.webp" alt="Broski's Bakes Logo" class="img-fluid" style="max-height: 200px;">
+        </a>
     </div>
      <!-- Heading -->
     <div class="text-center mt-4">
