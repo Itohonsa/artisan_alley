@@ -7,7 +7,7 @@ $description = $_POST['description'];
 $username = $_POST['username'];
 
 $password_hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
-$LOGO = $_FILES['logo']['name'];
+$logo = $_FILES['logo']['name'];
 move_uploaded_file($_FILES['logo']['tmp_name'], "uploads/" . $logo);
 $stmt = $pdo->prepare(
     "INSERT INTO suppliers(
