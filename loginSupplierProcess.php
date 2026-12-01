@@ -1,47 +1,45 @@
-<?php inclide 'includes/header.php'; ?>
+<?php
 
-<div class="container mt-5">
+session_start();
 
-    <h1>Supplier Login</h1>
+require 'db.php';
 
-    <form method="post"
-        action="loginSupplierProcess.php">
+$username = $_POST['username'];
+$password = $_POST['password'];
 
-        <div class="mb-3">
+$stmt = $pdo->prepare(
+    "
+    SELECT *
+    FROM suppliers
+    WHERE username = ?
+    "
+);
 
-            <label class="form-label">
-                Username
-            </label>
+$stmt->execute([$username]);
 
-            <input type="text"
-                name="username"
-                class="form-control"
-                required>
+$supplier = $stmt->fetch();
 
-        </div>
+if (
+    $supplier &&
+    password_verify(
+        $password,
+        $supplier['password_hash']
+    )
+)
+{
+    $_SESSION['supplier_id']
+        = $supplier['supplier_id'];
 
-        <div class="mb-3">
+    $_SESSION['business_name']
+        = $supplier['business_name'];
 
-            <label class="form-label">
-                    Password
-            </label>
+    header(
+        "Location: supplierDashboard.php"
+    );
 
-            <input type="password"
-                    name="password"
-                    class="form-control"
-                    required>
-
-        </div>
-
-        <button type="submit"
-                class="btn btn-success">
-
-                Login
-
-        </button>
-
-    </form>
-
-</div>
-
-<?php include 'includes/footer.php'; ?>
+    exit();
+}
+else
+{
+    echo "<h1>Login Failed</h1>";
+}

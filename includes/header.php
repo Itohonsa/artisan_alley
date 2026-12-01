@@ -64,7 +64,7 @@
 
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link" href="artisanLogin.php">Artisan Login</a>
+                    <a class="nav-link" href="loginSupplier.php">Artisan Login</a>
                 </li>
 
                 <li class="nav-item">

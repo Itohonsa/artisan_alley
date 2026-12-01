@@ -32,6 +32,9 @@
             
             <label for="userName">Username</label>
             <input type="text" name="username" class="form-control" id="userName" required>
+
+            <label for="password">Password</label>
+            <input type="password" name="password" class="form-control" id="password" required>
             
             <br>
             
