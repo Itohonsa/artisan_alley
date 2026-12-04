@@ -29,9 +29,9 @@
             <input type="text" name="business_name" class="form-control" id="businessName" required>
             
             <label for="description">Description</label>
-            <textarea name="description" class="form-control" id="description"></textarea>
+            <textarea name="supplier_description" class="form-control" id="description"></textarea>
             
-            <label for=>Logo</label>
+            <label for="logo">Logo</label>
             <input type="file" name="logo" class="form-control" id="logo" accept="image/*">
             
             <label for="userName">Username</label>
