@@ -1,26 +1,7 @@
-<!doctype html>
-<html>
-<head>
-    <title>Register</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
-    <style>
-        main{
-            display: flex;
-            border: 2px solid red;
-            justify-self: center;
-            border-radius: 5px;
-            justify-content: center;
-            padding: 30px;
-        }
-
-        button{
-            width: stretch;
-        }
-    </style>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-</head>
-<body>
-    <main>
+<?php include 'includes/header.php'; ?>
+        <div class="card shadow p-4 mt-4">
+            <h1 class="text-center">Supplier Registration</h1>
+            <p class="text-center">Please fill in the form below to register your business.</p>
         <form method="post" action="registerSupplierProcess.php" enctype="multipart/form-data" class="form-group">
             
             <h2>Register Your Business</h2>
@@ -44,8 +25,6 @@
             
             <div class='d-flex justify-content-center align-items-center text-center'><button class="btn btn-default btn-success">Register</button>
 </div>
-            
         </form>
-    </main>
-</body>
-<html>
+</div>
+<?php include 'includes/footer.php'; ?>

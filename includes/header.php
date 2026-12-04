@@ -75,8 +75,8 @@
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                         Customer
                     </a><ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="registerCustomer.php">Register</a></li>
-                        <li><a class="dropdown-item" href="loginCustomer.php">Login</a></li>
+                        <li><a class="dropdown-item" href="registerSupplier.php">Register</a></li>
+                        <li><a class="dropdown-item" href="loginSupplier.php">Login</a></li>
                     </ul>
                 </li>
 
