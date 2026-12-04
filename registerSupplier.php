@@ -12,6 +12,10 @@
             justify-content: center;
             padding: 30px;
         }
+
+        button{
+            width: stretch;
+        }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
 </head>
@@ -31,14 +35,15 @@
             <input type="file" name="logo" class="form-control" id="logo" accept="image/*">
             
             <label for="userName">Username</label>
-            <input type="text" name="username" class="form-control" id="userName" required>
+            <input type="text" name="username" value="<?php echo htmlspecialchars($_POST['username'] ?? ''); ?>" class="form-control" id="userName" required>
 
             <label for="password">Password</label>
-            <input type="password" name="password" class="form-control" id="password" required>
+            <input type="password" name="password" value="<?php echo htmlspecialchars($_POST['password'] ?? ''); ?>" class="form-control" id="password" required>
             
             <br>
             
-            <button class="btn btn-default btn-success">Register</button>
+            <div class='d-flex justify-content-center align-items-center text-center'><button class="btn btn-default btn-success">Register</button>
+</div>
             
         </form>
     </main>

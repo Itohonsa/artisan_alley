@@ -20,4 +20,5 @@ $stmt->execute([
 ]);
 
 echo"<h1>Supplier Registered Successfully!</h1>";
+header("Location: loginSupplier.php");
 ?>

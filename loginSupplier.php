@@ -4,7 +4,7 @@
 
     <h1>Supplier Login</h1>
 
-    <form method="post"
+    <form method="POST"
         action="loginSupplierProcess.php">
 
         <div class="mb-3">
@@ -16,6 +16,7 @@
             <input type="text"
                 name="username"
                 class="form-control"
+                autocomplete
                 required>
 
         </div>
@@ -29,6 +30,7 @@
             <input type="password"
                     name="password"
                     class="form-control"
+                    autocomplete
                     required>
 
         </div>
