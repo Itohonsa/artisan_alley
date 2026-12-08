@@ -32,6 +32,12 @@ include 'includes/header.php';
                 Add Product
 
             </a>
+            <a href="bookStall.php"
+                class="btn btn-primary">
+
+                Book a Stall
+
+            </a>
 
         </div>
 
