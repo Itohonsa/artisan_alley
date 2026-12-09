@@ -8,7 +8,7 @@ $market_id = $_POST['market_id'];
 
 $stmt = $pdo->prepare("SELECT stall_id FROM stalls WHERE stall_reference = ?");
 
-$stml->execute(['S' . $stall_reference]);
+$stmt->execute(['S' . $stall_reference]);
 $stall = $stmt->fetch();
 if(!$stall){
     die("Stall not found.");

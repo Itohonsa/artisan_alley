@@ -78,7 +78,7 @@ require 'db.php';
                 <p><strong>Dimensions</strong> ${dimensions}</p>
                 <p><strong>Price</strong> ${price}</p>
                 <label class="form-label">Market Day</label>
-                <select name="market_day" class="form-select">
+                <select name="market_id" class="form-select">
                     <option value="1">Spring Market</option>
                     <option value="2">Summer Market</option>
                     <option value="3">Autumn Market</option>
