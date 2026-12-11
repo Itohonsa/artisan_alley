@@ -12,27 +12,27 @@ require 'db.php';
             <img src = "images/floorplan.png" alt = "floorplan" class="img-fluid rounded shadow">
 
             <!-- Upper Row Stall buttons -->
-            <button class="stall btn btn-success" style="top:44%; left: 18%"
+            <button class="stall btn btn-success" style="top:42%; left: 16%"
                     onclick="showStall('1', 'Large', '5m x 3m', '75')">S1</button>
-            <button class="stall btn btn-success" style="top:44%; left: 35%"
+            <button class="stall btn btn-success" style="top:42%; left: 35%"
                     onclick="showStall('2', 'Standard', '3m x 2m', '45')">S2</button>
-            <button class="stall btn btn-success" style="top:44%; left: 52%"
+            <button class="stall btn btn-success" style="top:42%; left: 53%"
                     onclick="showStall('3', 'Large', '4.5m x 3m', '70')">S3</button>
-            <button class="stall btn btn-success" style="top:44%; left: 68%"
+            <button class="stall btn btn-success" style="top:42%; left: 70.5%"
                     onclick="showStall('4', 'Compact', '2m x 2m', '30')">S4</button>
-            <button class="stall btn btn-success" style="top:44%; left: 84%"
+            <button class="stall btn btn-success" style="top:42%; left: 86.5%"
                     onclick="showStall('5', 'Standard', '3m x 2m', '45')">S5</button>
 
             <!-- Lower Row Stall buttons -->
-            <button class="stall btn btn-success" style="top:69%; left: 18%"
+            <button class="stall btn btn-success" style="top:70.5%; left: 16%"
                     onclick="showStall('6', 'Large', '4.5m x 3m', '70')">S6</button>
-            <button class="stall btn btn-success" style="top:69%; left: 35%"
+            <button class="stall btn btn-success" style="top:70.5%; left: 35%"
                     onclick="showStall('7', 'Compact', '2m x 2m', '30')">S7</button>
-            <button class="stall btn btn-success" style="top:69%; left: 52%"
+            <button class="stall btn btn-success" style="top:70.5%; left: 49.6%"
                     onclick="showStall('8', 'Standard', '3m x 2m', '45')">S8</button>
-            <button class="stall btn btn-success" style="top:69%; left: 68%"
+            <button class="stall btn btn-success" style="top:70.5%; left: 67.5%"
                     onclick="showStall('9', 'Medium', '3.5m x 2.5m', '55')">S9</button>
-            <button class="stall btn btn-success" style="top:69%; left: 84%"
+            <button class="stall btn btn-success" style="top:70.5%; left: 86.5%"
                     onclick="showStall('10', 'Large', '4m x 3m', '65')">S10</button>
     </div></div>
     <!-- DETAILS -->
