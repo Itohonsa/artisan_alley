@@ -3,29 +3,29 @@ include 'includes/header.php';
 $stmt = $pdo->prepare(
 "
 SELECT *
-FROM products as p
-INNER JOIN suppliers as s
-ON p.supplier_id = s.supplier_id
-WHERE s.username = ?
+FROM products
+WHERE supplier_id = ?
 "
 );
 $stmt2 = $pdo->prepare(
     "
     SELECT *
     FROM suppliers
-    WHERE username = ?
+    WHERE supplier_id = ?
     ");
 
-$supplier_name = $_GET['supplier_name'];
-$stmt ->execute([$supplier_name]);
-$stmt2->execute([$supplier_name]);
+
+$supplier_id = $_GET['supplier_name'] ?? 'TEST';
+
+$stmt ->execute([$supplier_id]);
+$stmt2->execute([$supplier_id]);
 
 $products = $stmt->fetchAll();
 $supplier = $stmt2->fetchAll();
 ?>
 <div class="text-center">
     <img src="uploads/<?php echo htmlspecialchars($supplier[0]['logo']); ?>" alt="Broski's Bakes Logo" class="img-fluid" style="max-height: 200px;">
-    <h1 class="display-4 fw-bold"><?php echo htmlspecialchars($supplier['business_name']); ?></h1>
+    <h1 class="display-4 fw-bold"><?php echo htmlspecialchars($supplier[0]['business_name']); ?></h1>
     <p class="lead"><?php echo htmlspecialchars($supplier[0]['supplier_description']); ?></p>
 </div>
 <div class="row mt-5 g-4 container-md justify-content-center mx-auto">

@@ -6,12 +6,7 @@
     <?php foreach($suppliers as $supplier_home):?>
         <div class="col-md-4">
             <figure>
-                <a href = "art_page.php">
-                <?php
-                echo '<form action="art_page.php" method="POST">
-                        <input type="hidden" value="'.$supplier_home['username'].'" name="supplier_name" id="supplier_name">
-                    </form>';
-                    ?>
+                <a href = "art_page.php?supplier_name=<?php echo htmlspecialchars($supplier_home['supplier_id']);?>">
                     <img src="uploads/<?php echo htmlspecialchars($supplier_home['logo']); ?>"
                     class="img-fluid rounded shadow market-image"
                     alt="<?php echo htmlspecialchars($supplier_home['business_name']); ?> logo">
