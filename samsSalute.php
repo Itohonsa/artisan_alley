@@ -11,11 +11,20 @@ WHERE s.username = ?
 );
 $stmt->execute(['Sam Lung']);
 $products = $stmt->fetchAll();
+
+$stmt2 = $pdo->prepare(
+    "
+    SELECT *
+    FROM suppliers
+    WHERE username = ?
+    ");
+$stmt2->execute(['Sam Lung']);
+$supplier = $stmt2->fetchAll();
 ?>
 <div class="text-center">
-    <img src="images/sweets.webp" alt="Broski's Bakes Logo" class="img-fluid" style="max-height: 200px;">
-    <h1 class="display-4 fw-bold">Broski's Bakes</h1>
-    <p class="lead">Homemade bakes, sweet treats and delicious desserts.</p>
+    <img src="uploads/<?php echo htmlspecialchars($supplier[0]['logo']); ?>" alt="Broski's Bakes Logo" class="img-fluid" style="max-height: 200px;">
+    <h1 class="display-4 fw-bold"><?php echo htmlspecialchars($supplier[0]['business_name']); ?></h1>
+    <p class="lead"><?php echo htmlspecialchars($supplier[0]['supplier_description']); ?></p>
 </div>
 <div class="row mt-5 g-4 container-md justify-content-center mx-auto">
     <?php foreach ($products as $product): ?>
