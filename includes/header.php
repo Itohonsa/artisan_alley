@@ -24,6 +24,7 @@
      
 </head>
 <body>
+    <?php require 'db.php';?>
         <!-- Navigation Bar -->
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">

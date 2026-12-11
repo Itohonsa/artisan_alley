@@ -1,14 +1,15 @@
 <?php
 include 'includes/header.php';
-require 'db.php';
 $stmt = $pdo->prepare(
 "
 SELECT *
-FROM products
-WHERE supplier_id = ?
+FROM products as p
+INNER JOIN suppliers as s
+ON p.supplier_id = s.supplier_id
+WHERE s.username = ?
 "
 );
-$stmt->execute([1]);
+$stmt->execute(['Broseph Brostar']);
 $products = $stmt->fetchAll();
 ?>
 <div class="text-center">

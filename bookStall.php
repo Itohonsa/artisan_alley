@@ -3,7 +3,6 @@
 session_start();
 
 include 'includes/header.php';
-require 'db.php';
 
 ?>
 <h1 class="mb-4">Book a stall</h1>
