@@ -12,9 +12,11 @@ $stock = $_POST['stock'];
 
 $image = $_FILES['image']['name'];
 
+$uploads_check = file_exists('uploads');
+if (!$uploads_check){mkdir('product_images');}
 move_uploaded_file(
     $_FILES['image']['tmp_name'],
-    "uploads/" . $image
+    "product_images/" . $image
 );
 
 $stmt = $pdo->prepare(

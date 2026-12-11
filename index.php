@@ -7,7 +7,7 @@
         <div class="col-md-4">
             <figure>
                 <a href = "art_page.php?supplier_name=<?php echo htmlspecialchars($supplier_home['supplier_id']);?>">
-                    <img src="uploads/<?php echo htmlspecialchars($supplier_home['logo']); ?>"
+                    <img src="logos/<?php echo htmlspecialchars($supplier_home['logo']); ?>"
                     class="img-fluid rounded shadow market-image"
                     alt="<?php echo htmlspecialchars($supplier_home['business_name']); ?> logo">
                 </a>

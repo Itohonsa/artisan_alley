@@ -24,7 +24,7 @@ $products = $stmt->fetchAll();
 $supplier = $stmt2->fetchAll();
 ?>
 <div class="text-center">
-    <img src="uploads/<?php echo htmlspecialchars($supplier[0]['logo']); ?>" alt="Broski's Bakes Logo" class="img-fluid" style="max-height: 200px;">
+    <img src="logos/<?php echo htmlspecialchars($supplier[0]['logo']); ?>" alt="Broski's Bakes Logo" class="img-fluid" style="max-height: 200px;">
     <h1 class="display-4 fw-bold"><?php echo htmlspecialchars($supplier[0]['business_name']); ?></h1>
     <p class="lead"><?php echo htmlspecialchars($supplier[0]['supplier_description']); ?></p>
 </div>
@@ -32,7 +32,7 @@ $supplier = $stmt2->fetchAll();
     <?php foreach ($products as $product): ?>
         <div class="col-md-4 product-card-container">
             <div class="card shadow product-card">
-                <img src="uploads/<?php echo htmlspecialchars($product['image']); ?>" class="card-img-top product-image" alt="<?php echo htmlspecialchars($product['product_name']); ?>">
+                <img src="product_images/<?php echo htmlspecialchars($product['image']); ?>" class="card-img-top product-image" alt="<?php echo htmlspecialchars($product['product_name']); ?>">
                 <div class="card-body">
                     <h4 class="card-title"><?php echo htmlspecialchars($product['product_name']); ?></h4>
                     <p class="card-text"><?php echo htmlspecialchars($product['product_description']); ?></p>

@@ -21,7 +21,7 @@ $products = $stmt->fetchAll();
     <?php foreach ($products as $product): ?>
         <div class="col-md-4 product-card-container">
             <div class="card shadow product-card">
-                <img src="uploads/<?php echo htmlspecialchars($product['image']); ?>" class="card-img-top product-image" alt="<?php echo htmlspecialchars($product['product_name']); ?>">
+                <img src="product_images/<?php echo htmlspecialchars($product['image']); ?>" class="card-img-top product-image" alt="<?php echo htmlspecialchars($product['product_name']); ?>">
                 <div class="card-body">
                     <h4 class="card-title"><?php echo htmlspecialchars($product['product_name']); ?></h4>
                     <p class="card-text"><?php echo htmlspecialchars($product['product_description']); ?></p>

@@ -8,7 +8,11 @@ $username = $_POST['username'];
 
 $password_hash = password_hash($_POST['password'], PASSWORD_DEFAULT);
 $logo = $_FILES['logo']['name'];
-move_uploaded_file($_FILES['logo']['tmp_name'], "uploads/" . $logo);
+
+$uploads_check = file_exists('logos');
+if (!$uploads_check){mkdir('logos');}
+
+move_uploaded_file($_FILES['logo']['tmp_name'], "logos/" . $logo);
 $stmt = $pdo->prepare(
     "INSERT INTO suppliers(
     business_name, supplier_description, logo, username, password_hash
