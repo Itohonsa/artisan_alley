@@ -1,40 +1,24 @@
-<?php include 'includes/header.php' ;?>
+<?php include 'includes/header.php';
+?>
 <!-- Three images at the top -->
 <div class="container mt-4">
     <div class="row g-3">
-        
+    <?php foreach($suppliers as $supplier_home):?>
         <div class="col-md-4">
             <figure>
-                <a href="mickeysHotdogs.php">
-                    <img src="images/hotdog.webp"
+                <a href = "art_page.php<?php
+                session_start();
+                $_SESSION['supplier_name'] = $supplier_home['username'];
+                session_abort();
+                ?>">
+                    <img src="uploads/<?php echo htmlspecialchars($supplier_home['logo']); ?>"
                     class="img-fluid rounded shadow market-image"
-                    alt="Hotdog view.">
+                    alt="<?php echo htmlspecialchars($supplier_home['business_name']); ?> logo">
                 </a>
-                <figcaption>Mickey's Hotdogs</figcaption>
+                <figcaption><?php echo htmlspecialchars($supplier_home['business_name']); ?></figcaption>
             </figure>
         </div>
-        
-        <div class="col-md-4">
-            <figure>
-                <a href="broskisBakes.php">
-                    <img src="images/sweets.webp"
-                    class="img-fluid rounded shadow market-image"
-                    alt="Sweets view.">
-                </a>
-                <figcaption>Broski's Bakes</figcaption>
-            </figure>
-        </div>
-        
-        <div class="col-md-4">
-            <figure>
-                <a href="samsSalute.php">
-                    <img src="images/wartime.webp"
-                    class="img-fluid rounded shadow market-image"
-                    alt="Wartime artifact view.">
-                </a>
-                <figcaption>Sam's Salute</figcaption>
-            </figure>
-        </div>
+        <?php endforeach;?>
     </div>
 </div>
 

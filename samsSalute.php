@@ -9,16 +9,18 @@ ON p.supplier_id = s.supplier_id
 WHERE s.username = ?
 "
 );
-$stmt->execute(['Sam Lung']);
-$products = $stmt->fetchAll();
-
 $stmt2 = $pdo->prepare(
     "
     SELECT *
     FROM suppliers
     WHERE username = ?
     ");
-$stmt2->execute(['Sam Lung']);
+
+$supplier = 'Sam Lung';
+$stmt ->execute([$supplier]);
+$stmt2->execute([$supplier]);
+
+$products = $stmt->fetchAll();
 $supplier = $stmt2->fetchAll();
 ?>
 <div class="text-center">

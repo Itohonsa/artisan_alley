@@ -24,7 +24,15 @@
      
 </head>
 <body>
-    <?php require 'db.php';?>
+    <?php require 'db.php';
+    $stmt = $pdo->prepare(
+    "
+    SELECT *
+    FROM suppliers
+    ");
+$stmt->execute();
+$suppliers = $stmt->fetchAll();
+    ?>
         <!-- Navigation Bar -->
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
@@ -48,17 +56,11 @@
                     </a>
 
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="broskisBakes.php">
-                            Broski's Bakes
-                        </a></li>
-
-                        <li><a class="dropdown-item" href="samsSalute.php">
-                            Sam's Salute
-                        </a></li>
-
+                        <?php foreach($suppliers as $supplier): ?>
                         <li><a class="dropdown-item" href="mickeysHotdogs.php">
-                            Mickey's hotdog
+                            <?php echo htmlspecialchars($supplier['business_name']); ?>
                         </a></li>
+                        <?php endforeach; ?>
                     </ul>
                 </li>
             </ul>
