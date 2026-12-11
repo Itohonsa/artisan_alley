@@ -1,3 +1,4 @@
+
 CREATE TABLE suppliers (
     supplier_id INT AUTO_INCREMENT PRIMARY KEY,
     business_name VARCHAR(100) NOT NULL,

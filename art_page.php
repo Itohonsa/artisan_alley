@@ -16,9 +16,7 @@ $stmt2 = $pdo->prepare(
     WHERE username = ?
     ");
 
-session_start();
-$supplier_name = $_SESSION['supplier_name'];
-session_abort();
+$supplier_name = $_GET['supplier_name'];
 $stmt ->execute([$supplier_name]);
 $stmt2->execute([$supplier_name]);
 

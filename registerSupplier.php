@@ -13,7 +13,7 @@
             <textarea name="supplier_description" class="form-control" id="description"></textarea>
             
             <label for="logo">Logo</label>
-            <input type="file" name="logo" class="form-control" id="logo" accept="image/*">
+            <input type="file" name="logo" class="form-control" id="logo" accept="image/*" required>
             
             <label for="userName">Username</label>
             <input type="text" name="username" value="<?php echo htmlspecialchars($_POST['username'] ?? ''); ?>" class="form-control" id="userName" required>
