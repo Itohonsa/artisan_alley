@@ -42,4 +42,9 @@ if (
 else
 {
     echo "<h1>Login Failed</h1>";
+    echo "<form method='post' action='registerSupplier.php'>
+            <input type='hidden' name='username' value='" . htmlspecialchars($username) . "'>
+            <input type='hidden' name='password' value='" . htmlspecialchars($password) . "'>
+        </form>";
+    header("Location: registerSupplier.php");
 }

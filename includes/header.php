@@ -24,6 +24,7 @@
      
 </head>
 <body>
+    <?php require 'db.php';?>
         <!-- Navigation Bar -->
 <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
@@ -63,15 +64,24 @@
             </ul>
 
             <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link" href="loginSupplier.php">Artisan Login</a>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Supplier
+                    </a><ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="registerSupplier.php">Register</a></li>
+                        <li><a class="dropdown-item" href="loginSupplier.php">Login</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Customer
+                    </a><ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="registerSupplier.php">Register</a></li>
+                        <li><a class="dropdown-item" href="loginSupplier.php">Login</a></li>
+                    </ul>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="customerLogin.php">Customer Login</a>
-                </li>
-
-                <li class="nac-item">
                     <a class="nav-link" href="organiserLogin.php">Organiser Login</a>
                 </li>
             </ul>

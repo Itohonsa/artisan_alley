@@ -6,7 +6,7 @@ require 'db.php';
 
 $product_code = $_POST['product_code'];
 $product_name = $_POST['product_name'];
-$description = $_POST['description'];
+$product_description = $_POST['product_description'];
 $price = $_POST['price'];
 $stock = $_POST['stock'];
 
@@ -19,7 +19,7 @@ move_uploaded_file(
 
 $stmt = $pdo->prepare(
     "INSERT INTO products
-    (supplier_id, product_code, product_name, description, price, stock, image)
+    (supplier_id, product_code, product_name, product_description, price, stock, image)
     VALUES (?, ?, ?, ?, ?, ?, ?)"
 );
 
@@ -27,7 +27,7 @@ $stmt->execute([
     $_SESSION['supplier_id'],
     $product_code,
     $product_name,
-    $description,
+    $product_description,
     $price,
     $stock,
     $image

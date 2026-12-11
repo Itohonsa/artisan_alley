@@ -1,61 +1,36 @@
-<?php include 'includes/header.php'; ?>
-        <div class="container">
-
-            <!-- Logo -->
-            <div class="text-center mt-4">
-                <a href = "index.php">
-                    <img src="images/wartime_artifacts.jpg" alt="Sam's Salute Logo" class="img-fluid" style="max-height: 200px;">
-                </a>
+<?php
+include 'includes/header.php';
+$stmt = $pdo->prepare(
+"
+SELECT *
+FROM products as p
+INNER JOIN suppliers as s
+ON p.supplier_id = s.supplier_id
+WHERE s.username = ?
+"
+);
+$stmt->execute(['Sam Lung']);
+$products = $stmt->fetchAll();
+?>
+<div class="text-center">
+    <img src="images/sweets.webp" alt="Broski's Bakes Logo" class="img-fluid" style="max-height: 200px;">
+    <h1 class="display-4 fw-bold">Broski's Bakes</h1>
+    <p class="lead">Homemade bakes, sweet treats and delicious desserts.</p>
+</div>
+<div class="row mt-5 g-4 container-md justify-content-center mx-auto">
+    <?php foreach ($products as $product): ?>
+        <div class="col-md-4 product-card-container">
+            <div class="card shadow product-card">
+                <img src="uploads/<?php echo htmlspecialchars($product['image']); ?>" class="card-img-top product-image" alt="<?php echo htmlspecialchars($product['product_name']); ?>">
+                <div class="card-body">
+                    <h4 class="card-title"><?php echo htmlspecialchars($product['product_name']); ?></h4>
+                    <p class="card-text"><?php echo htmlspecialchars($product['product_description']); ?></p>
+                    <p class="text-muted"><?php echo htmlspecialchars($product['product_code']); ?></p>
+                    <h5 class="text-success">£<?php echo htmlspecialchars($product['price']); ?></h5>
+                    <span class="badge bg-success">Stock: <?php echo $product['stock'];?></span>
                 </div>
-
-            <!-- Heading -->
-            <div class="text-center mt-4">
-                <h1 class="display-4 fw-bold">Sam's Salute</h1>
-                <p class="lead">Standards stand at EASE.</p>
             </div>
-
-            <!-- Products -->
-             <div class="row mt-5 g-4">
-
-                <!-- Product 1 -->
-                 <div class="col-md-4">
-
-                    <div class="card shadow product-card">
-                        <img src="images/sams-salutes/sam-helmet.webp" class="card-img-top product-image" alt="Brookie">
-                        <div class="card-body">
-                            <h4 class="card-title">A helmet</h4>
-                            <p class="card-text">No idea who wore it but it looks cool.</p>
-                            <h5 class="text-success">£3.50</h5>
-                        </div>
-                    </div>
-                 </div>
-                
-                <!-- Product 2 -->
-                 <div class="col-md-4">
-
-                    <div class="card shadow product-card">
-                        <img src="images/sams-salutes/sam-axe.webp" class="card-img-top product-image" alt="Brookie">
-                        <div class="card-body">
-                            <h4 class="card-title">An axe</h4>
-                            <p class="card-text">Very blunt. Please do not test. (18+)</p>
-                            <h5 class="text-success">£10.00</h5>
-                        </div>
-                    </div>
-                 </div>
-                
-                <!-- Product 3 -->
-                 <div class="col-md-4">
-
-                    <div class="card shadow product-card">
-                        <img src="images/sams-salutes/sam-sword.webp" class="card-img-top product-image" alt="Brookie">
-                        <div class="card-body">
-                            <h4 class="card-title">Sword</h4>
-                            <p class="card-text">Don't judge. Need the dough. (18+)</p>
-                            <h5 class="text-success">£15.00</h5>
-                        </div>
-                    </div>
-                 </div>
-             </div>
-             
         </div>
+    <?php endforeach; ?>
+</div>
 <?php include 'includes/footer.php'; ?>

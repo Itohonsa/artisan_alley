@@ -26,7 +26,7 @@
 
         <div class="mb-3">
             <label class="form-label">Description</label>
-            <textarea name="description"
+            <textarea name="product_description"
                 class="form-control"
                 required></textarea>
         </div>
