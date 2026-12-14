@@ -56,11 +56,15 @@ $suppliers = $stmt->fetchAll();
                     </a>
 
                     <ul class="dropdown-menu">
-                        <?php foreach($suppliers as $supplier): ?>
+                        <?php $anyArtisans = 0; ?>
+                        <?php foreach($suppliers as $supplier): $anyArtisans++?>
                         <li><a href = "art_page.php?supplier_name=<?php echo htmlspecialchars($supplier_home['supplier_id']);?>">
                             <?php echo htmlspecialchars($supplier['business_name']); ?>
                         </a></li>
                         <?php endforeach; ?>
+                        <?php if ($anyArtisans == 0): ?>
+                            <li><a style = "pointer-events: unresponsive; text-decoration: none; display: flex; justify-content: center;">Non available</a></li>
+                        <?php endif ?>
                     </ul>
                 </li>
             </ul>
