@@ -57,7 +57,7 @@ $suppliers = $stmt->fetchAll();
 
                     <ul class="dropdown-menu">
                         <?php foreach($suppliers as $supplier): ?>
-                        <li><a class="dropdown-item" href="mickeysHotdogs.php">
+                        <li><a href = "art_page.php?supplier_name=<?php echo htmlspecialchars($supplier_home['supplier_id']);?>">
                             <?php echo htmlspecialchars($supplier['business_name']); ?>
                         </a></li>
                         <?php endforeach; ?>
