@@ -5,7 +5,7 @@ $username = "root";
 $password = "";
 
 
-$installFlag = __DIR__ . "/db_initialized";
+$installFlag = __DIR__ . "/db_initialized.json";
 try {
     $pdo = new PDO("mysql:host=$host",$username, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
@@ -30,9 +30,20 @@ try {
         $sql = file_get_contents(__DIR__ . "/__sql_files/create_table.sql");
         $pdo -> exec($sql);
 
-        file_put_contents($installFlag, "initialized");
+        $hostname = gethostname();
+        $hostlist = [];
+        $hostlist[] = $hostname;
+        file_put_contents($installFlag, json_encode($list[] = $hostname));
     }else{
-        $pdo -> exec("USE `$dbname`");
+        $hostname = gethostname();
+        $hosts = json_decode(file_get_contents($installFlag));
+        $hostlist[] = $hostname;
+        if (in_array($hostname, $hosts)){
+            $pdo -> exec("USE `$dbname`");
+            }else{
+                file_put_contents($installFlag, json_encode($hostlist));
+                $pdo -> exec("USE `$dbname`");
+        }
     }
 }catch(PDOException $e) {
     die("Connection failed: " . $e->getMessage());
